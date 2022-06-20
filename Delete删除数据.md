@@ -16,3 +16,24 @@ func Api_delete_byToken(qq, token interface{}) bool {
     }
 }
 ```
+
+### 事务删除
+
+```go
+
+func (self *Interface) Api_delete(id interface{}) bool {
+	db := self.Db.Table(Table)
+	where := map[string]interface{}{
+		"id": id,
+	}
+	db.Where(where)
+	_, err := db.Delete()
+	if err != nil {
+		Log.Dbrr(err, tuuz.FUNCTION_ALL())
+		return false
+	} else {
+		return true
+	}
+}
+
+```
