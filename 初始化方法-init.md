@@ -1,10 +1,10 @@
 ```go
 
 func dsn() string {
-    dbname := "GobotQ2"
-    dbuser := "GobotQ"
+    dbname := "gorose"
+    dbuser := "gorose"
     dbpass := "123456"
-    dbhost := "10.0.0.170"
+    dbhost := "192.168.1.1"
     conntype := "tcp"
     dbport := "3306"
     charset := "utf8mb4"
@@ -29,6 +29,7 @@ func init() {
     }
 }
 
+//注意这个db就是后续文档中调用的初始化db方法
 func DB() gorose.IOrm {
     return database.Database.NewOrm()
 }
