@@ -1,4 +1,12 @@
+GiftModel.go文件
 ```go
+const Table = "gift"
+```
+
+```go
+
+const Table = "gift_log"
+
 
 func Api_joinGift_select_byUid(uid interface{}, limit, page int) []gorose.Data {
 	db := tuuz.Db().Table(Table)
