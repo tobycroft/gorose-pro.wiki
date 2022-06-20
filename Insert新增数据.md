@@ -77,12 +77,20 @@ func (self *Interface) Api_insert(aid, uid interface{}) int64 {
 
 ```
 
-### 4.事务嵌套实战，一定要使用继承
+### 4.事务嵌套（单层事务/简单事务）实战
 - 需求：
 - 需要先插入uid1
 - 如果uid1插入成功，才能插入uid2
 - 如果成功两条都成功，如果失败，则一条都不能插入
-如果你已经使用了上述3的方法后，那么在Controller或者Action中调用这个insert方法就如下
+
+- 写法：
+- 1.使用上述方法3编写Model层
+- 2.在Controller或者Action中（根据你的架构而定）编写如下代码
+- 3.初始化数据库
+- 4.执行Begin
+- 5.确保所有return前一定Rollback
+- 6.确保最终执行结束前一定要Commit
+
 ```go
 	db := tuuz.Db()
 	db.Begin()
