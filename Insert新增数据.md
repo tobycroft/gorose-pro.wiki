@@ -1,7 +1,7 @@
 ```go
 
 //先建立Model标签，你也可以使用Struct  
-const Table = "tableprefix_tablename"
+const Table = "tableprefix_tablename"  
 
 
 //不带行数返回的insert方法
