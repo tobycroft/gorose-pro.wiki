@@ -21,6 +21,11 @@ func Api_delete_byToken(qq, token interface{}) bool {
 
 ```go
 
+type Interface struct {
+	Db gorose.IOrm
+}
+
+
 func (self *Interface) Api_delete(id interface{}) bool {
 	db := self.Db.Table(Table)
 	where := map[string]interface{}{
