@@ -1,6 +1,6 @@
 ```go
 
-//先建立Model标签，你也可以使用Struct
+//先建立Model标签，你也可以使用Struct  
 const Table = "tableprefix_tablename"
 
 
