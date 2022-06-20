@@ -1,3 +1,4 @@
+### 一般删除方法
 ```go
 func Api_delete_byToken(qq, token interface{}) bool {
     db := tuuz.Db().Table(table)
