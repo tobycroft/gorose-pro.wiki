@@ -2,7 +2,7 @@ GiftModel.go文件
 ```go
 const Table = "gift"
 ```
-
+GiftLogModel.go文件
 ```go
 
 const Table = "gift_log"
