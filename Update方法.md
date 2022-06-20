@@ -22,9 +22,9 @@ func Api_update_img(id, img interface{}) bool {
 
 ```
 
+### 事务update方法
 
 ```go
-
 func (self *Interface) Api_update_img(id, parent_id, img interface{}) bool {
 	db := self.Db.Table(Table)
 	where := map[string]interface{}{
