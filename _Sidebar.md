@@ -7,6 +7,6 @@
 ### [Delete删除数据](Delete删除数据)
 
 # 查询
-[Find-First查询返回Obj对象方法](Find-First查询返回Obj对象方法)
-[Select方法](Select方法)
-[Join-Select方法](Join-Select方法)
+### [Find-First查询返回Obj对象方法](Find-First查询返回Obj对象方法)
+### [Select方法](Select方法)
+### [Join-Select方法](Join-Select方法)
