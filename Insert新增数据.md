@@ -78,3 +78,20 @@ func (self *Interface) Api_insert(aid, uid interface{}) int64 {
 ```
 
 ### 4.事务嵌套实战，一定要使用继承
+```go
+	db := tuuz.Db()
+	db.Begin()
+
+	var i UserModel.Interface
+	i.Db = db
+
+        if id := i.Api_insert(aid, uid, name, img, gender, tel, mtid, 1); id < 1 {
+			db.Rollback()
+			return
+        }
+        if id := i.Api_insert(aid, uid, name, img, gender, tel, mtid, 1); id < 1 {
+			db.Rollback()
+			return
+        }
+        db.Commit()
+```
