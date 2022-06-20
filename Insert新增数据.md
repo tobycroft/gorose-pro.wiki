@@ -6,7 +6,7 @@
 const Table = "tableprefix_tablename"  
 ```
 
-//### 不带行数返回的insert方法
+### 不带行数返回的insert方法
 ```go
 func Api_insert(qq, token, ip interface{}) bool {
     db := tuuz.Db().Table(table)
