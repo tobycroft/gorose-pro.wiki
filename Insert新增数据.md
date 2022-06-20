@@ -24,8 +24,10 @@ func Api_insert(qq, token, ip interface{}) bool {
         return true
     }
 }
+```
 
 ### 2.带id返回的插入方法
+```go
 func Api_insert(aid, uid, name, img, gender, phone, mtid, status interface{}) int64 {
 	db := tuuz.Db().Table(Table)
 	data := map[string]interface{}{
@@ -47,11 +49,12 @@ func Api_insert(aid, uid, name, img, gender, phone, mtid, status interface{}) in
 		return ret
 	}
 }
+```
 
 //（外部继承）引入db的导入方法
 //本方法一定要在外部创建db后才可继承，否则会出错
 //如果要使用事务嵌套，一定要使用继承
-
+```go
 type Interface struct {
 	Db gorose.IOrm
 }
