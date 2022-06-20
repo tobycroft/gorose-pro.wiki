@@ -10,3 +10,4 @@
 ### [Find-First查询返回Obj对象方法](Find-First查询返回Obj对象方法)
 ### [Get-Select方法](Get-Select方法)
 ### [Join-Select方法](Join-Select方法)
+### [Query方法](Query方法)
