@@ -1,4 +1,4 @@
-Welcome to the gorose-pro wiki!
+首先先导入包
 
 
 ```go
