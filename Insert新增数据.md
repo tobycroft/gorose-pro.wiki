@@ -51,26 +51,19 @@ func Api_insert(aid, uid, name, img, gender, phone, mtid, status interface{}) in
 }
 ```
 
-### 3.（外部继承）引入db的导入方法
-//本方法一定要在外部创建db后才可继承，否则会出错
-//如果要使用事务嵌套，一定要使用继承
+### 3.（外部继承）引入db的导入方法，本方法一定要在外部创建db后才可继承，否则会出错
+
 ```go
 type Interface struct {
 	Db gorose.IOrm
 }
 
 
-func (self *Interface) Api_insert(aid, uid, name, img, gender, phone, mtid, status interface{}) int64 {
+func (self *Interface) Api_insert(aid, uid interface{}) int64 {
 	db := self.Db.Table(Table)
 	data := map[string]interface{}{
 		"aid":    aid,
 		"uid":    uid,
-		"name":   name,
-		"img":    img,
-		"gender": gender,
-		"phone":  phone,
-		"mtid":   mtid,
-		"status": status,
 	}
 	db.Data(data)
 	ret, err := db.InsertGetId()
@@ -83,3 +76,5 @@ func (self *Interface) Api_insert(aid, uid, name, img, gender, phone, mtid, stat
 }
 
 ```
+
+### 4.事务嵌套实战，一定要使用继承
