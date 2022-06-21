@@ -11,6 +11,7 @@
 ### [Get-Select方法](Get-Select方法)
 ### [Join-Select方法](Join-Select方法)
 ### [Query方法](Query方法)
+### [Paginator复杂的子查询分页构建](Paginator复杂的子查询分页构建)
 
 # 事务嵌套
 ### [支付环境下复杂的嵌套事务](支付环境下复杂的嵌套事务)
