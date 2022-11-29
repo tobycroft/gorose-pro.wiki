@@ -1,3 +1,18 @@
+使用方法：
+1.创建语句，使用buildsql创建语句
+2.使用db.SubQuery(sql语句,语句alias,绑定参数)完成子查询绑定
+3.继续使用连续方法做其他查询
+4.get或find方法取出数据
+
+
+这里的需求是按照某种方法排行家长的情况，但是如果不使用子查询，则需要将rank方法写入原语句，这会导致rank按照id或者实际column进行排序，如果按照虚拟字段（命名字段）排列，那么rank_index字段（rank）排序出来就会是混乱无序的，这样就无法完成需求了
+
+因此需要在正常的sql查询语句外再包一层，做成子查询的形式，这样就能让rank使用实际顺序进行排列
+
+安全问题：
+查看了TP的子查询方法，因为没有执行stmt，有被注入的可能，所以在设计sq方法的时候，特别考量了安全问题，因此你的每一次subQuery的生成和执行，均需要使用BuildSql方法生成语句和查询绑定条件才能保证安全
+
+
 ```
 
 func Api_select_sum_year(school_id, year, start_date, end_date interface{}, group_by, order_by string) []gorose.Data {
