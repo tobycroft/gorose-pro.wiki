@@ -1,6 +1,5 @@
 ```
 
-
 func Api_select_sum_year(school_id, year, start_date, end_date interface{}, group_by, order_by string) []gorose.Data {
 	db := tuuz.Db().Table(Table)
 	db.Fields(`
