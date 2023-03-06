@@ -36,3 +36,6 @@ import (
 
 # 子查询
 ### [subQuery可防止注入的子查询语句方法](subQuery安全子查询)
+
+# 性能相关
+### [Paginator性能问题byChatGPT](Paginator分页查询的性能问题-ChatGPT)
