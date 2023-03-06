@@ -21,4 +21,4 @@
 ### [可防止注入的SubQuery子查询语句](subQuery安全子查询)
 
 # 性能相关
-### [Paginator分页查询的性能问题](Paginator分页查询的性能问题)
+### [Paginator性能问题byChatGPT](Paginator分页查询的性能问题-ChatGPT)
