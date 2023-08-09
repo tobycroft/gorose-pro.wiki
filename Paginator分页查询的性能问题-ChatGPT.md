@@ -11,7 +11,7 @@
 
 使用子查询：使用子查询可以在单个查询中同时获取结果和计算总行数，这可以避免执行两个查询。示例如下：
 
-```
+```Go
 SELECT * FROM (
     SELECT * FROM my_table LIMIT 20 OFFSET 40
 ) subquery
@@ -45,7 +45,7 @@ SELECT COUNT(*) FROM my_table
 
 在 Go 中，你可以使用 database/sql 包提供的 Query 和 Scan 方法来执行游标查询。以下是一个使用游标查询数据的示例代码：
 
-```
+```Go
 rows, err := db.Query("SELECT * FROM my_table")
 if err != nil {
     log.Fatal(err)
@@ -78,7 +78,7 @@ if err = rows.Err(); err != nil {
 
 在 Go 中，你可以使用 database/sql 包提供的 DB.QueryRow 方法和 Scan 方法来获取查询结果集的估计行数。以下是一个示例代码：
 
-```
+```Go
 var count int
 err := db.QueryRow("SELECT COUNT(*) FROM my_table").Scan(&count)
 if err != nil {
