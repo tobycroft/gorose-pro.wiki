@@ -13,7 +13,7 @@
 查看了TP的子查询方法，因为没有执行stmt，有被注入的可能，所以在设计sq方法的时候，特别考量了安全问题，因此你的每一次subQuery的生成和执行，均需要使用BuildSql方法生成语句和查询绑定条件才能保证安全
 
 
-```
+```复杂的例子，这里需要计算每所学校每个学生的完成量，并且在数据库中直接排行
 
 func Api_select_sum_year(school_id, year, start_date, end_date interface{}, group_by, order_by string) []gorose.Data {
 	db := tuuz.Db().Table(Table)
@@ -64,3 +64,33 @@ func Api_select_sum_year(school_id, year, start_date, end_date interface{}, grou
 }
 
 ```
+
+
+```简单的例子：我希望通过SchoolId查到学校对应的AreaId(所在区域ID)，然后再用所在区域ID反查所在区域的学校
+
+func Api_select_area_bySchoolId(id any) []gorose.Data {
+	db := tuuz.Db().Table(Table)
+	db.Fields("area_id")
+	db.Where("id", id)
+	db.Where("domain", "minshen")
+	sql, args, err := db.BuildSql("select")
+	if err != nil {
+		Log.DBrrsql(err, db, tuuz.FUNCTION_ALL())
+		return nil
+	}
+	db2 := tuuz.Db().Table(Table)
+	db2.SubQuery(sql, "b", args)
+	//db2.SubWhere("area_id", "=", sql, args)
+	//db2.WhereIn("rate_up", []interface{}{70})
+	ret, err := db2.Get()
+	fmt.Println(db2.LastSql())
+	if err != nil {
+		Log.DBrrsql(err, db, tuuz.FUNCTION_ALL())
+		return nil
+	} else {
+		return ret
+	}
+}
+
+```
+
