@@ -14,7 +14,9 @@
 
 这将会生成一条语句：
 
+```sql
 SELECT * FROM `ps_school` WHERE `area_id` = (SELECT area_id FROM `ps_school` WHERE `id` = ? and `domain` = ?)
+```
 
 因为使用了参数化查询，所以可以在此基础上构建安全的查询方式
 
