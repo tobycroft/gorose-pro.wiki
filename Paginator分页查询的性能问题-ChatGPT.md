@@ -11,7 +11,7 @@
 
 使用子查询：使用子查询可以在单个查询中同时获取结果和计算总行数，这可以避免执行两个查询。示例如下：
 
-```Go
+```sql
 SELECT * FROM (
     SELECT * FROM my_table LIMIT 20 OFFSET 40
 ) subquery
