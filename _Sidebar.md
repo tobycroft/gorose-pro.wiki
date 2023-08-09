@@ -18,7 +18,8 @@
 ### [支付环境下复杂的嵌套事务](支付环境下复杂的嵌套事务)
 
 # 更加安全灵活的子查询
-### [可防止注入的SubQuery子查询语句](subQuery安全子查询)
+### [防注入SubQuery子查询语句](SubQuery安全子查询)
+### [参数化SubWhere子查询语句](SubWhere安全子查询)
 
 # 性能相关
 ### [Paginator性能问题byChatGPT](Paginator分页查询的性能问题-ChatGPT)
