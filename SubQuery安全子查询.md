@@ -13,7 +13,7 @@
 查看了TP的子查询方法，因为没有执行stmt，有被注入的可能，所以在设计sq方法的时候，特别考量了安全问题，因此你的每一次subQuery的生成和执行，均需要使用BuildSql方法生成语句和查询绑定条件才能保证安全
 
 
-复杂的例子，这里需要计算每所学校每个学生的完成量，并且在数据库中直接排行
+## 复杂的例子，这里需要计算每所学校每个学生的完成量，并且在数据库中直接排行
 ```
 
 func Api_select_sum_year(school_id, year, start_date, end_date interface{}, group_by, order_by string) []gorose.Data {
@@ -66,7 +66,7 @@ func Api_select_sum_year(school_id, year, start_date, end_date interface{}, grou
 
 ```
 
-简单的例子：我希望通过SchoolId查到对应学校，并在这些学校中再次进行筛选
+## 简单的例子：我希望通过SchoolId查到对应学校，并在这些学校中再次进行筛选
 
 这将会生成一条语句：
 
