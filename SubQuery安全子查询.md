@@ -14,7 +14,8 @@
 
 
 ## 复杂的例子，这里需要计算每所学校每个学生的完成量，并且在数据库中直接排行
-```
+
+```Go
 
 func Api_select_sum_year(school_id, year, start_date, end_date interface{}, group_by, order_by string) []gorose.Data {
 	db := tuuz.Db().Table(Table)
@@ -77,7 +78,7 @@ SELECT * FROM (SELECT area_id FROM `ps_school` WHERE `id` = ? and `domain` = ?) 
 因为使用了参数化查询，所以可以在此基础上构建安全的查询方式
 
 
-```
+```Go
 
 func Api_select_area_bySchoolId(id any) []gorose.Data {
 	db := tuuz.Db().Table(Table)
