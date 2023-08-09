@@ -70,7 +70,9 @@ func Api_select_sum_year(school_id, year, start_date, end_date interface{}, grou
 
 这将会生成一条语句：
 
+```sql
 SELECT * FROM (SELECT area_id FROM `ps_school` WHERE `id` = ? and `domain` = ?) b WHERE `area_id` = ?
+```
 
 因为使用了参数化查询，所以可以在此基础上构建安全的查询方式
 
