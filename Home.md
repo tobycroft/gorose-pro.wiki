@@ -16,7 +16,8 @@ import (
 
 ```
 # 初始化
-### [初始化方法](./初始化方法-init)
+### [MySQL初始化](./初始化方法MySQL)
+### [Oracle初始化](./初始化方法Oracle)
 
 # 增删改
 ### [Insert新增数据](Insert新增数据)
