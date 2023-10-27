@@ -1,3 +1,5 @@
+同时你可以参考TuuzGoWeb中database的方法，编写自己的初始化方式
+
 ```go
 
 var Database *gorose.Engin
