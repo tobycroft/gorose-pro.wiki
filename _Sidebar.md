@@ -1,5 +1,5 @@
 # 初始化
-### [Mysql](./初始化方法-Mysql)
+### [MySQL](./初始化方法-MySQL)
 ### [Oracle](./初始化方法-Oracle)
 
 # 增删改
