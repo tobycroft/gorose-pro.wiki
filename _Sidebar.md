@@ -1,6 +1,6 @@
 # 初始化
-### [MySQL](./初始化方法-MySQL)
-### [Oracle](./初始化方法-Oracle)
+### [MySQL](./初始化方法MySQL)
+### [Oracle](./初始化方法Oracle)
 
 # 增删改
 ### [Insert新增数据](Insert新增数据)
