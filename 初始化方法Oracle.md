@@ -9,25 +9,14 @@ import (
 var Database *gorose.Engin
 
 
-func dsn() string {
-    dbname := "gorose"
-    dbuser := "gorose"
-    dbpass := "123456"
-    dbhost := "192.168.1.1"
-    conntype := "tcp"
-    dbport := "3306"
-    charset := "utf8mb4"
-    return dbuser + ":" + dbpass + "@" + conntype + "(" + dbhost + ":" + dbport + ")/" + dbname + "?charset=" + charset + "&parseTime=true"
-}
-
 func DbConfig() *gorose.Config {
-    var conf gorose.Config
-    conf.Driver = "mysql"
-    conf.SetMaxIdleConns = 90
-    conf.SetMaxOpenConns = 300
-    conf.Prefix = ""
-    conf.Dsn = dsn()
-    return &conf
+	var conf gorose.Config
+	conf.Driver = "oracle"
+	conf.SetMaxIdleConns = 20
+	conf.SetMaxOpenConns = 300
+	conf.Prefix = ""
+	conf.Dsn = go_ora.BuildUrl("10.0.0.172", 1572, "XE", "ADMIN", "123456", map[string]string{})
+	return &conf
 }
 
 func init() {
