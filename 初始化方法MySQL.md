@@ -2,6 +2,11 @@
 
 ```go
 
+import (
+	_ "github.com/go-sql-driver/mysql"
+	"github.com/tobycroft/gorose-pro"
+)
+
 var Database *gorose.Engin
 
 
