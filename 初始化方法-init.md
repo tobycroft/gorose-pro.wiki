@@ -1,5 +1,8 @@
 ```go
 
+var Database *gorose.Engin
+
+
 func dsn() string {
     dbname := "gorose"
     dbuser := "gorose"
