@@ -1,6 +1,11 @@
 同时你可以参考TuuzGoWeb中database的方法，编写自己的初始化方式
 ```go
 
+import (
+	_ "github.com/sijms/go-ora/v2"
+	"github.com/tobycroft/gorose-pro"
+)
+
 var Database *gorose.Engin
 
 
