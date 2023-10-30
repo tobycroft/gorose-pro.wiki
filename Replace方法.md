@@ -20,5 +20,38 @@ CREATE TABLE "C##TEST"."aaa" (
 PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS STORAGE ( INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645 PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT ) TABLESPACE "USERS" ENABLE 
 ) SEGMENT CREATION IMMEDIATE PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING STORAGE ( INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645 PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT ) TABLESPACE "USERS"
 ```
-##需求
-1.
+## 需求
+- 我希望直接把这个方法当成insert来用，性能差点我不在意：
+ - 你要不要看看你自己在说什么？
+- 我希望只检测id，当id=2时,修改val和val2字段的数据，当id=2不存在时插入这一条数据
+```go
+	tuuz.Db()
+	db := tuuz.Db().Table("aaa")
+	db.Fields()
+	db.Where("id")
+	db.Data(map[string]any{
+		"id":   "2",
+		"val":  "ggg",
+		"val2": "sss",
+	})
+	fmt.Println(db.Replace())
+```
+- 我希望检测id=2是否存在的同时，检测val是否也叫"ggg"如果有就更新val2为"sss"如果没有，就插入这一整条数据
+```go
+	tuuz.Db()
+	db := tuuz.Db().Table("aaa")
+	db.Fields()
+	db.Where("id")
+	db.Where("val")
+	db.Data(map[string]any{
+		"id":   "2",
+		"val":  "ggg",
+		"val2": "sss",
+	})
+	fmt.Println(db.Replace())
+```
+
+
+### 设计迷思
+- 为什么要用where来承接，为什么不能直接使用db.Where("id",2)这样的方法，不是看起来更方便吗？
+ - 因为
