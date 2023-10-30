@@ -22,5 +22,8 @@
 ### [防注入SubQuery子查询语句](SubQuery安全子查询)
 ### [参数化SubWhere子查询语句](SubWhere安全子查询)
 
+# Oracle
+### [Replace有则更新无则新增](Replace方法)
+
 # 性能相关
 ### [Paginator性能问题byChatGPT](Paginator分页查询的性能问题-ChatGPT)
