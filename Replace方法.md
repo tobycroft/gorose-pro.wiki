@@ -52,6 +52,14 @@ PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STAT
 ```
 
 
-### 设计迷思
+### 设计思考
 - 为什么要用where来承接，为什么不能直接使用db.Where("id",2)这样的方法，不是看起来更方便吗？
- - 因为
+ - 因为MySQL也是这么用的，举个例子，默认的Mysql Replace into用法
+```SQL
+REPLACE INTO aaa (id, val, val2) VALUES (2, 'ccc', 'fff');
+```
+ - 如果我只想根据id来修改其他字段，语句就会变成这样
+```SQL
+INSERT INTO aaa (id, val, val2) VALUES (2, 'ccc', 'fff') ON DUPLICATE KEY UPDATE val = 'ccc', val2 = 'fff';
+```
+ - 所以在这个基础上，如果不传where，就是上面的用法，传where，就自动变成了下面的模式，当然这只是一个MySQL的Demo用于解释框架是如何更加灵活的解决Oracle中使用Replace的方法
