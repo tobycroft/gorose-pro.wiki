@@ -50,7 +50,7 @@ PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STAT
 	fmt.Println(db.Replace())
 ```
 - 我希望全检测，如果三个字段均有重复的就不要插入了，如果没有重复的就插入一条新的数据（当Insert来用）
-  - 请注意这个方法不安全，因为没有做主键检测，假设你的主键是id，使用这个方法，id重复了，他就不会成功插入，举个例子：
+  - 请注意这个方法不健康，因为没有做主键检测，假设你的主键是id，使用这个方法，id重复了，他就不会成功插入，举个例子：
 ```go
 	tuuz.Db()
 	db := tuuz.Db().Table("aaa")
