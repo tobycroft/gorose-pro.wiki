@@ -83,8 +83,8 @@ INSERT INTO aaa (id, val, val2) VALUES (2, 'ccc', 'fff') ON DUPLICATE KEY UPDATE
 
 ## 功能评估
 - 环境测试
- - 已经通过测试环境测试
- - 安全性
-  - 已使用PrepareStatement来解决注入问题，请不要在Where中输入动态查询参数避免预处理失效（也许来自远程的PostGet参数）
- - 操作使用
-  - 因为Oracle的不同，框架已经做了Oracle关键字处理，你无需自己再处理，例如使用NUMBER关键字作为字段时你无需使用db.Where("\"NUMBER\"")来处理，你可以直接使用db.Where("NUMBER")即可，其他的内容框架已经做过处理了，当然如果吃的很饱也可以自己处理一遍，框架没有反直觉的设计，你觉得这样行，大概率就是行的，不行你可以再ISSUE或直接PR
+  - 已经通过测试环境测试
+  - 安全性
+    - 已使用PrepareStatement来解决注入问题，请不要在Where中输入动态查询参数避免预处理失效（也许来自远程的PostGet参数）
+  - 操作使用
+    - 因为Oracle的不同，框架已经做了Oracle关键字处理，你无需自己再处理，例如使用NUMBER关键字作为字段时你无需使用db.Where("\"NUMBER\"")来处理，你可以直接使用db.Where("NUMBER")即可，其他的内容框架已经做过处理了，当然如果吃的很饱也可以自己处理一遍，框架没有反直觉的设计，你觉得这样行，大概率就是行的，不行你可以再ISSUE或直接PR
