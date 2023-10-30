@@ -4,11 +4,11 @@
 
 ## 数据库
 - 数据库
- - 名称：aaa
- - 字段：
-  - id:NUMBER
-  - val:VARCHAR2
-  - val2：VARCHAR2
+  - 名称：aaa
+  - 字段：
+    - id:NUMBER
+    - val:VARCHAR2
+    - val2：VARCHAR2
 
 ## DDL
 ```SQL
@@ -21,7 +21,7 @@ PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STAT
 ```
 ## 需求
 - 我希望直接把这个方法当成insert来用，性能差点我不在意：
- - 你要不要看看你自己在说什么？
+  - 你要不要看看你自己在说什么？
 - 我希望只检测id，当id=2时,修改val和val2字段的数据，当id=2不存在时插入这一条数据
 ```go
 	tuuz.Db()
@@ -50,7 +50,7 @@ PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STAT
 	fmt.Println(db.Replace())
 ```
 - 我希望全检测，如果三个字段均有重复的就不要插入了，如果没有重复的就插入一条新的数据（当Insert来用）
- - 请注意这个方法不安全，因为没有做主键检测，假设你的主键是id，使用这个方法，id重复了，他就不会成功插入，举个例子：
+  - 请注意这个方法不安全，因为没有做主键检测，假设你的主键是id，使用这个方法，id重复了，他就不会成功插入，举个例子：
 ```go
 	tuuz.Db()
 	db := tuuz.Db().Table("aaa")
@@ -62,24 +62,24 @@ PRIMARY KEY ( "id" ) USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STAT
 	})
 	fmt.Println(db.Replace())
 ```
- - 例如id为2的那条数据已经存在了（id是主键），err就会立即报错，你将你会看到Oracle的错误信息：
+  - 例如id为2的那条数据已经存在了（id是主键），err就会立即报错，你将你会看到Oracle的错误信息：
 ```log
 unique constraint (C##TEST.SYS_C008317) violated
 ```
- - 所以在这个情况下，我强烈建议你使用db.Where(你的主键)，来避免此类错误的发生，当然如果你需要的就是重复报错并在前端返回，那么也许这么设计刚好可以解决你的问题
+  - 所以在这个情况下，我强烈建议你使用db.Where(你的主键)，来避免此类错误的发生，当然如果你需要的就是重复报错并在前端返回，那么也许这么设计刚好可以解决你的问题
 
 ### 设计思考
 - 所以Replace的设计主要就是为了解决你使用中的灵活性问题，让Oracle也可以用着很方便
 - 为什么要用where来承接，为什么不能直接使用db.Where("id",2)这样的方法，不是看起来更方便吗？
- - 因为MySQL也是这么用的，举个例子，默认的Mysql Replace into用法
+  - 因为MySQL也是这么用的，举个例子，默认的Mysql Replace into用法
 ```SQL
 REPLACE INTO aaa (id, val, val2) VALUES (2, 'ccc', 'fff');
 ```
- - 如果我只想根据id来修改其他字段，语句就会变成这样
+  - 如果我只想根据id来修改其他字段，语句就会变成这样
 ```SQL
 INSERT INTO aaa (id, val, val2) VALUES (2, 'ccc', 'fff') ON DUPLICATE KEY UPDATE val = 'ccc', val2 = 'fff';
 ```
- - 所以在这个基础上，如果不传where，就是上面的用法，传where，就自动变成了下面的模式，当然这只是一个MySQL的Demo用于解释框架是如何更加灵活的解决Oracle中使用Replace的方法
+  - 所以在这个基础上，如果不传where，就是上面的用法，传where，就自动变成了下面的模式，当然这只是一个MySQL的Demo用于解释框架是如何更加灵活的解决Oracle中使用Replace的方法
 
 ## 功能评估
 - 环境测试
