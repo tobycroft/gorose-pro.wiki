@@ -30,4 +30,3 @@ db.PaginatorWG()
 - 观察时长：5个月+
 - 评价：
   - 线上的项目经过几个月的测试，未发现由PaginatorWG导致的Panic事件或直接由PaginatorWG导致的功能故障，初期问题已全部修复，可放心使用
-  - 
