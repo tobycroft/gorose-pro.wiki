@@ -1,4 +1,9 @@
-# Replace Into (Merge)
+# 本页仅介绍Oracle使用
+
+- Mysql原本就支持Replace方法并且十分灵活，你只需要按照常规流程操作即可
+- Oracle版本的使用上与Mysql略有出入，为了实现更加灵活的Replace方法，你可以查看下面提供的几个场景的Demo，十分简单易上手
+
+## Replace Into (Merge)
 
 原版框架的Replace方法因为Oracle不支持的原因，会导致报错，新版(v1.12.6+)在修复故障的同时，使用Merge方法覆写了Replace，使Oracle数据库也可以和Mysql一样使用ReplaceInto方法
 
