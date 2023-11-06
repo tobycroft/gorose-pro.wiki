@@ -29,4 +29,5 @@ db.PaginatorWG()
   - 线上替换全部Paginator方法
 - 观察时长：5个月+
 - 评价：
-  - 线上的项目经过几个月的测试，未发现由PaginatorWG直接导致的Panic事件或功能故障，功能完好，可放心使用
+  - 线上的项目经过几个月的测试，未发现由PaginatorWG导致的Panic事件或直接由PaginatorWG导致的功能故障，初期问题已全部修复，可放心使用
+  - 
