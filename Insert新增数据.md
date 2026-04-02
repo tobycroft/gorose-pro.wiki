@@ -108,3 +108,33 @@ func (self *Interface) Api_insert(aid, uid interface{}) int64 {
         }
         db.Commit()
 ```
+
+### 一次性插入多条
+
+- 一直都支持多条同时插入，如果有做采集的朋友可以直接这么写
+ - 标签可以和json同时使用
+
+```go
+type InquireStruct struct {
+	SubjectId any `gorose:"subject_id"`
+	SchoolId  any `gorose:"school_id"`
+	Year      any `gorose:"year"`
+	ClassId   any `gorose:"class_id"`
+	TeacherId any `gorose:"teacher_id"`
+	StudentId any `gorose:"student_id"`
+	Source    any `gorose:"source"`
+}
+
+func Api_insert_more(datas []InquireStruct) bool {
+	db := tuuz.Db().Table(Table)
+	db.Data(datas)
+	_, err := db.Insert()
+	if err != nil {
+		Log.DBrrsql(err, db, tuuz.FUNCTION_ALL())
+		return false
+	} else {
+		return true
+	}
+}
+
+```
