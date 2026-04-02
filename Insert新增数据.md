@@ -110,9 +110,7 @@ func (self *Interface) Api_insert(aid, uid interface{}) int64 {
 ```
 
 ### 一次性插入多条
-
-- 一直都支持多条同时插入，如果有做采集的朋友可以直接这么写
- - 标签可以和json同时使用
+- 支持多条同时插入，如果有做采集的朋友可以直接这么写
 
 ```go
 type InquireStruct struct {
@@ -137,4 +135,14 @@ func Api_insert_more(datas []InquireStruct) bool {
 	}
 }
 
+```
+
+#### 同时支持gorose标签和json标签的struct
+- json在前或者gorose在前都可以，标签还是建议写避免在奇怪的问题上翻车，另外也可以减少大型项目遗忘的问题，并且减少AI代码生成可能出现的黑箱问题
+```go
+type SportEvent struct {
+	SportID   int    `gorose:"sport_id" json:"sport_id"`     // 运动项目ID
+	SportName string `gorose:"sport_name" json:"sport_name"` // 运动名称
+	Event     string `gorose:"event" json:"event"`           // 事件类型 start/end/goal/score 等
+}
 ```
