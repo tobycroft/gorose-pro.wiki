@@ -90,6 +90,7 @@ func (self *Interface) Api_insert(aid, uid interface{}) int64 {
 - 4.执行Begin
 - 5.确保所有return前一定Rollback
 - 6.确保最终执行结束前一定要Commit
+- 7.注意数据库层这里要写*Interface切记切记
 
 ```go
 	db := tuuz.Db()
