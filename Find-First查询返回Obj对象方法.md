@@ -44,7 +44,7 @@ func (self *Interface) Api_find(id interface{}) gorose.Data {
 
 
 ### 金融类型应用提示
-记得！金融类型的项目，除了字段要设计成decimal以外，一定要注意数据库锁的问题，一定别忘了把数据库字段锁上，在Gorose-Pro中，你可以使用LockForUpdate，这会创造类似下面这样的锁行语句：
+记得！金融类型的项目，除了字段要设计成decimal以外，一定要注意数据库锁的问题，一定别忘了把数据库字段锁上，在Gorose-Pro中，你可以使用LockForUpdate，这会创造类似下面这样的行级锁语句：
 ```sql
 SELECT balance FROM user_wallet WHERE uid = 1 FOR UPDATE;
 ```
