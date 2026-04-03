@@ -5,6 +5,7 @@
 # 增删改
 ### [Insert新增数据](Insert新增数据)
 ### [Update方法](Update方法)
+### [INCR和DECR方法](INCR和DECR方法)
 ### [Delete删除数据](Delete删除数据)
 
 # 查询
