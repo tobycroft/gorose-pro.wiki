@@ -3,6 +3,8 @@
 ```go
 
 import (
+	"time"
+
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/tobycroft/gorose-pro"
 )
@@ -26,6 +28,8 @@ func DbConfig() *gorose.Config {
     conf.Driver = "mysql"
     conf.SetMaxIdleConns = 90
     conf.SetMaxOpenConns = 300
+    conf.SetConnMaxLifetime = 30 * time.Minute
+    conf.SetConnMaxIdleTime = 5 * time.Minute
     conf.Prefix = ""
     conf.Dsn = dsn()
     return &conf
@@ -44,3 +48,5 @@ func DB() gorose.IOrm {
     return database.Database.NewOrm()
 }
 ```
+
+> 连接池字段说明、集群配置以及连接池监控 `Stats` 的用法，详见 [连接池配置与连接池监控(Stats)](连接池配置与Stats监控)。
